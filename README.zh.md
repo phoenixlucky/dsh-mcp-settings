@@ -11,7 +11,7 @@ kind: "package-bundle"
 [![npm](https://img.shields.io/npm/v/@tinyforge%2Fdsh-mcp-settings?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
 [![npm 下载量](https://img.shields.io/npm/dm/@tinyforge%2Fdsh-mcp-settings?style=flat-square&label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
 [![DSH Web Plugin](https://img.shields.io/badge/DSH-Web%20Plugin-4B5563?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
-[![DSH 支持至 0.2.2-rc.5](https://img.shields.io/badge/DSH%20%E6%94%AF%E6%8C%81%E8%87%B3-0.2.2--rc.5-4B5563?style=flat-square)](https://www.npmjs.com/package/@deepseek-ai/dsh)
+[![DSH 支持至 0.3.0-rc.1](https://img.shields.io/badge/DSH%20%E6%94%AF%E6%8C%81%E8%87%B3-0.3.0--rc.1-4B5563?style=flat-square)](https://www.npmjs.com/package/@deepseek-ai/dsh)
 
 [English](README.md) | 中文
 
@@ -54,7 +54,7 @@ pnpm dsh plugin --profile <profile> add file:./dsh-mcp-settings
 
 ## 兼容性与实现
 
-此版本要求 DSH `0.2.2-alpha.2` 或后续稳定版 `0.2.x`。MCP client 运行时包含在 `vendor/` 中。bundle 会停用内置 MCP 设置页、添加托管服务管理器，并导出连接检查、资源浏览、技能列表、协商信息与单服务重连所需的 Host Typert 描述。资源读取与技能分页由用户主动触发，序列化响应限制为 512 KiB，不会持久化，也不会进入模型上下文。实时连接状态、协商摘要以及两份列表背后的连接句柄由基础 MCP client 提供。
+此版本要求 DSH `0.2.2-alpha.2` 或后续 `0.2.x`，在已发布的 `0.3.x` 线上同样可用。MCP client 运行时包含在 `vendor/` 中。bundle 会停用内置 MCP 设置页、添加托管服务管理器，并导出连接检查、资源浏览、技能列表、协商信息与单服务重连所需的 Host Typert 描述。资源读取与技能分页由用户主动触发，序列化响应限制为 512 KiB，不会持久化，也不会进入模型上下文。实时连接状态、协商摘要以及两份列表背后的连接句柄由基础 MCP client 提供。
 
 ## 接入体检
 

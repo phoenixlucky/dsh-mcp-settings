@@ -11,7 +11,7 @@ kind: "package-bundle"
 [![npm](https://img.shields.io/npm/v/@tinyforge%2Fdsh-mcp-settings?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
 [![npm downloads](https://img.shields.io/npm/dm/@tinyforge%2Fdsh-mcp-settings?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
 [![DSH Web Plugin](https://img.shields.io/badge/DSH-Web%20Plugin-4B5563?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
-[![DSH supported through 0.2.2-rc.5](https://img.shields.io/badge/DSH-supported%20through%200.2.2--rc.5-4B5563?style=flat-square)](https://www.npmjs.com/package/@deepseek-ai/dsh)
+[![DSH supported through 0.3.0-rc.1](https://img.shields.io/badge/DSH-supported%20through%200.3.0--rc.1-4B5563?style=flat-square)](https://www.npmjs.com/package/@deepseek-ai/dsh)
 
 English | [中文](README.zh.md)
 
@@ -54,7 +54,7 @@ The default server list is empty. Installing the bundle does not preconfigure or
 
 ## Compatibility and implementation
 
-This release requires DSH `0.2.2-alpha.2` or a later stable `0.2.x` release. The MCP client runtime is included under `vendor/`. The bundle disables the built-in MCP settings page, adds the managed server manager, and exports Host Typert metadata for connection checks, resource browsing, skill listings, negotiation facts, and per-server reconnects. Resource reads and skill pages are user initiated, limited to 512 KiB of serialized response data, and never persisted or passed into model context. The base MCP client provides live connection status, the negotiation summary, and the connection handle behind both lists.
+This release requires DSH `0.2.2-alpha.2` or a later `0.2.x`, and runs on the published `0.3.x` line as well. The MCP client runtime is included under `vendor/`. The bundle disables the built-in MCP settings page, adds the managed server manager, and exports Host Typert metadata for connection checks, resource browsing, skill listings, negotiation facts, and per-server reconnects. Resource reads and skill pages are user initiated, limited to 512 KiB of serialized response data, and never persisted or passed into model context. The base MCP client provides live connection status, the negotiation summary, and the connection handle behind both lists.
 
 ## Auditing a server profile
 
