@@ -1,7 +1,7 @@
 import { Client, StreamableHTTPClientTransport, specTypeSchemas } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
-import { scrubbedParentEnv } from "@deepseek-ai/dsh-subprocess";
-import { Remote, TypertRemoteService } from "@deepseek-ai/dsh-typert-protocol";
+import { scrubbedParentEnv } from "./subprocess-env.js";
+import { Remote, TypertRemoteService } from "./typert-protocol.js";
 import z from "@deepseek-ai/schemastery";
 import { scopeOf } from "@deepseek-ai/dsh-scope";
 import { MAX_TIMER_DELAY_MS } from "@deepseek-ai/dsh-timeout";

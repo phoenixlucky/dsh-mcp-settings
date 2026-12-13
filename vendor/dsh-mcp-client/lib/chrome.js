@@ -2,7 +2,7 @@ import { n as apply, r as inject$1, s as createTransport } from "./types-DH-mQw7
 import { isIP } from "node:net";
 import { credentialRef } from "@deepseek-ai/dsh-credentials";
 import { Client } from "@modelcontextprotocol/client";
-import { Remote, TypertRemoteService } from "@deepseek-ai/dsh-typert-protocol";
+import { Remote, TypertRemoteService } from "./typert-protocol.js";
 import z from "@deepseek-ai/schemastery";
 //#region lib/types/chrome.js
 /** Managed Chrome MCP entry point using the packaged HTTP-to-stdio bridge. */

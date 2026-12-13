@@ -4,7 +4,7 @@ import { MAX_TIMER_DELAY_MS } from "@deepseek-ai/dsh-timeout";
 import { Client, StreamableHTTPClientTransport, specTypeSchemas } from "@modelcontextprotocol/client";
 import { assertNever } from "@deepseek-ai/dsh-util-values";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
-import { scrubbedParentEnv } from "@deepseek-ai/dsh-subprocess";
+import { scrubbedParentEnv } from "./subprocess-env.js";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { isImageAdmissionError } from "@deepseek-ai/dsh-attachment";

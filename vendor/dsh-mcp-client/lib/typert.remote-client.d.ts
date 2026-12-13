@@ -3,41 +3,9 @@ import type {
   RemoteResult,
   TypertRemoteInfo,
   TypertRemoteMethod,
-} from '@deepseek-ai/dsh-typert-protocol'
+} from './typert-protocol.js'
 import type { ChromeConnectionCheck, ManagedMcpCheck, ManagedMcpServer, McpServerStatus } from '@deepseek-ai/dsh-mcp-client/types'
 import type { ManagedMcpResourceContent, ManagedMcpResourceResult, ManagedMcpResourceSummary, ManagedMcpResourceTemplateSummary, ManagedMcpRestartResult, ManagedMcpSkillSummary } from '@deepseek-ai/dsh-mcp-client/managed'
-
-declare module '@deepseek-ai/dsh-typert-protocol' {
-  interface TypertRemoteNamespace$6368726f6d654d6370 {
-    checkChromeConnection: () => Promise<RemoteResult<ChromeConnectionCheck>>
-  }
-  interface TypertRemoteNamespace$6d6370436c69656e74537461747573 {
-    list: () => Promise<RemoteResult<readonly McpServerStatus[]>>
-  }
-  interface TypertRemoteNamespace$6d63705365727665724d616e61676572 {
-    check: (server: ManagedMcpServer) => Promise<RemoteResult<ManagedMcpCheck>>
-    listResources: (serverId: string, cursor?: string) => Promise<RemoteResult<ManagedMcpResourceResult<{ resources: readonly ManagedMcpResourceSummary[]; nextCursor?: string }>>>
-    listResourceTemplates: (serverId: string, cursor?: string) => Promise<RemoteResult<ManagedMcpResourceResult<{ resourceTemplates: readonly ManagedMcpResourceTemplateSummary[]; nextCursor?: string }>>>
-    readResource: (serverId: string, uri: string) => Promise<RemoteResult<ManagedMcpResourceResult<{ contents: readonly ManagedMcpResourceContent[] }>>>
-    listSkills: (serverId: string, cursor?: string) => Promise<RemoteResult<ManagedMcpResourceResult<{ skills: readonly ManagedMcpSkillSummary[]; nextCursor?: string }>>>
-    restart: (serverId: string) => Promise<RemoteResult<ManagedMcpRestartResult>>
-  }
-  interface TypertRemoteMap {
-    'chromeMcp/checkChromeConnection': () => Promise<RemoteResult<ChromeConnectionCheck>>
-    'mcpClientStatus/list': () => Promise<RemoteResult<readonly McpServerStatus[]>>
-    'mcpServerManager/check': (server: ManagedMcpServer) => Promise<RemoteResult<ManagedMcpCheck>>
-    'mcpServerManager/listResources': (serverId: string, cursor?: string) => Promise<RemoteResult<ManagedMcpResourceResult<{ resources: readonly ManagedMcpResourceSummary[]; nextCursor?: string }>>>
-    'mcpServerManager/listResourceTemplates': (serverId: string, cursor?: string) => Promise<RemoteResult<ManagedMcpResourceResult<{ resourceTemplates: readonly ManagedMcpResourceTemplateSummary[]; nextCursor?: string }>>>
-    'mcpServerManager/readResource': (serverId: string, uri: string) => Promise<RemoteResult<ManagedMcpResourceResult<{ contents: readonly ManagedMcpResourceContent[] }>>>
-    'mcpServerManager/listSkills': (serverId: string, cursor?: string) => Promise<RemoteResult<ManagedMcpResourceResult<{ skills: readonly ManagedMcpSkillSummary[]; nextCursor?: string }>>>
-    'mcpServerManager/restart': (serverId: string) => Promise<RemoteResult<ManagedMcpRestartResult>>
-  }
-  interface TypertRemoteNamespaceMap {
-    'chromeMcp': TypertRemoteNamespace$6368726f6d654d6370
-    'mcpClientStatus': TypertRemoteNamespace$6d6370436c69656e74537461747573
-    'mcpServerManager': TypertRemoteNamespace$6d63705365727665724d616e61676572
-  }
-}
 
 export declare const TYPERT_REMOTE: TypertRemoteInfo<{
   readonly 'chromeMcp/checkChromeConnection': TypertRemoteMethod<{  }, ChromeConnectionCheck>

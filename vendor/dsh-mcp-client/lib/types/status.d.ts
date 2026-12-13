@@ -1,6 +1,6 @@
 /** Safe live status for configured MCP client connections. */
 import { Context } from '@deepseek-ai/cordis';
-import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
+import { TypertRemoteService } from '../typert-protocol.js';
 import type { McpServerStatus } from './types.ts';
 import type { ToolExecution } from '@deepseek-ai/dsh-tools';
 

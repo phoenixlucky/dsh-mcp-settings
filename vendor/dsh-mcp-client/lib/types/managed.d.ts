@@ -1,7 +1,7 @@
 /** Host manager for configurable Streamable HTTP and stdio MCP servers. */
 import { Context } from '@deepseek-ai/cordis';
 import type { Volatile } from '@deepseek-ai/cordis';
-import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
+import { TypertRemoteService } from '../typert-protocol.js';
 import type { CredentialProvider } from '@deepseek-ai/dsh-credentials';
 import z from '@deepseek-ai/schemastery';
 import type { ManagedMcpCheck, ManagedMcpPurpose, ManagedMcpServer } from './types.ts';

@@ -1,11 +1,11 @@
 import { Client, StreamableHTTPClientTransport, specTypeSchemas } from "@modelcontextprotocol/client";
-import { Remote, TypertRemoteService } from "@deepseek-ai/dsh-typert-protocol";
+import { Remote, TypertRemoteService } from "./typert-protocol.js";
 import z from "@deepseek-ai/schemastery";
 import { scopeOf } from "@deepseek-ai/dsh-scope";
 import { MAX_TIMER_DELAY_MS } from "@deepseek-ai/dsh-timeout";
 import { assertNever } from "@deepseek-ai/dsh-util-values";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
-import { scrubbedParentEnv } from "@deepseek-ai/dsh-subprocess";
+import { scrubbedParentEnv } from "./subprocess-env.js";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { isImageAdmissionError } from "@deepseek-ai/dsh-attachment";

@@ -7,7 +7,7 @@
  */
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess';
+import { scrubbedParentEnv } from '../subprocess-env.js';
 /**
  * The subprocess seam's scrubbed parent env (credential-shaped and stale
  * `DSH_*` names dropped), plus the spec's explicit env. The MCP SDK owns the

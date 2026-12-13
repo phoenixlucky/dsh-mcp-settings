@@ -32,7 +32,7 @@ var __esDecorate = (this && this.__esDecorate) || function (ctor, descriptorIn, 
     if (target) Object.defineProperty(target, contextIn.name, descriptor);
     done = true;
 };
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
+import { Remote, TypertRemoteService } from '../typert-protocol.js';
 /** Root catalog shared by every configured mcp-client instance. */
 let McpClientStatusCatalog = (() => {
     let _classSuper = TypertRemoteService;

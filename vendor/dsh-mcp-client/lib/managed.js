@@ -2,7 +2,7 @@ import { n as apply$1, r as inject$1, s as createTransport } from "./types-DH-mQ
 import { isIP } from "node:net";
 import { credentialRef } from "@deepseek-ai/dsh-credentials";
 import { Client } from "@modelcontextprotocol/client";
-import { Remote, TypertRemoteService } from "@deepseek-ai/dsh-typert-protocol";
+import { Remote, TypertRemoteService } from "./typert-protocol.js";
 import z from "@deepseek-ai/schemastery";
 import { declaresSkills, isRevisionEnvelopeViolation, projectSkillsList, skillsListResultSchema } from "./negotiation.js";
 //#region lib/types/managed.js

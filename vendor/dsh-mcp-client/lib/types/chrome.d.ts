@@ -2,7 +2,7 @@
 import { Context } from '@deepseek-ai/cordis';
 import type { Volatile } from '@deepseek-ai/cordis';
 import type { CredentialProvider } from '@deepseek-ai/dsh-credentials';
-import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
+import { TypertRemoteService } from '../typert-protocol.js';
 import z from '@deepseek-ai/schemastery';
 import type { StdioConfig } from './index.ts';
 import type { ChromeConnectionCheck } from './types.ts';

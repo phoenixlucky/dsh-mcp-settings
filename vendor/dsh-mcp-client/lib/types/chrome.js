@@ -37,7 +37,7 @@ import { isIP } from 'node:net';
 import { credentialRef } from '@deepseek-ai/dsh-credentials';
 import { Client } from '@modelcontextprotocol/client';
 import { createTransport } from "./transport.js";
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
+import { Remote, TypertRemoteService } from '../typert-protocol.js';
 import z from '@deepseek-ai/schemastery';
 import { apply as applyMcpClient, inject as mcpClientInject } from "./index.js";
 /** Stable credential reference used by the Chrome bridge. */
