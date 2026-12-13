@@ -54,7 +54,7 @@ The default server list is empty. Installing the bundle does not preconfigure or
 
 ## Compatibility and implementation
 
-This release requires DSH `0.2.2-alpha.2` or a later `0.2.x`, and runs on the published `0.3.x` line as well. The MCP client runtime is included under `vendor/`, together with the two small Host surfaces it used to import (the Typert Remote marker/protocol helpers and the child-environment scrub), so the bundle no longer needs those packages installed next to it; the marker records it writes are the same ones the Host Gateway reads. The bundle disables the built-in MCP settings page, adds the managed server manager, and exports Host Typert metadata for connection checks, resource browsing, skill listings, negotiation facts, and per-server reconnects. Resource reads and skill pages are user initiated, limited to 512 KiB of serialized response data, and never persisted or passed into model context. The base MCP client provides live connection status, the negotiation summary, and the connection handle behind both lists.
+This release requires DSH `0.2.2-alpha.2` or a later `0.2.x`, and runs on the published `0.3.x` line as well. The MCP client runtime is included under `vendor/`. The bundle disables the built-in MCP settings page, adds the managed server manager, and exports Host Typert metadata for connection checks, resource browsing, skill listings, negotiation facts, and per-server reconnects. Resource reads and skill pages are user initiated, limited to 512 KiB of serialized response data, and never persisted or passed into model context. The base MCP client provides live connection status, the negotiation summary, and the connection handle behind both lists.
 
 ## Auditing a server profile
 
