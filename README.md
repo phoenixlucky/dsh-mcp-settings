@@ -11,7 +11,7 @@ kind: "package-bundle"
 [![npm](https://img.shields.io/npm/v/@tinyforge%2Fdsh-mcp-settings?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
 [![npm downloads](https://img.shields.io/npm/dm/@tinyforge%2Fdsh-mcp-settings?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
 [![DSH Web Plugin](https://img.shields.io/badge/DSH-Web%20Plugin-4B5563?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
-[![DSH supported through 0.3.0-rc.1](https://img.shields.io/badge/DSH-supported%20through%200.3.0--rc.1-4B5563?style=flat-square)](https://www.npmjs.com/package/@deepseek-ai/dsh)
+[![DSH mount verified on 0.3.0-rc.2](https://img.shields.io/badge/DSH%20mount%20verified%20on-0.3.0--rc.2-4B5563?style=flat-square)](https://www.npmjs.com/package/@deepseek-ai/dsh)
 
 English | [中文](README.zh.md)
 
@@ -30,7 +30,7 @@ An optional DSH bundle for configuring Streamable HTTP and stdio MCP servers fro
 Install the published package into a DSH profile:
 
 ```sh
-dsh plugin --profile web add @tinyforge/dsh-mcp-settings@1.3.9
+dsh plugin --profile web add @tinyforge/dsh-mcp-settings@2.0.0
 ```
 
 Or install a local checkout from the directory containing it, adjusting the path if your checkout folder has a different name:
@@ -64,7 +64,11 @@ The default server list is empty. Installing the bundle does not preconfigure or
 
 ## Compatibility and implementation
 
-This release requires DSH `0.2.2-alpha.2` or a later `0.2.x`, and runs on the published `0.3.x` line as well. The MCP client runtime is included under `vendor/`. The bundle disables the built-in MCP settings page, adds the managed server manager, and exports Host Typert metadata for connection checks, resource browsing, skill listings, negotiation facts, and per-server reconnects. Resource reads and skill pages are user initiated, limited to 512 KiB of serialized response data, and never persisted or passed into model context. The base MCP client provides live connection status, the negotiation summary, and the connection handle behind both lists.
+This release requires DSH `>=0.3.0-rc.2 <0.4.0-0`. DSH `0.3.0-rc.2` no longer ships the legacy `ui-settings-mcp` entry, so version 2.0.0 removes the obsolete disable override that made profile composition warn `patch: entry "ui-settings-mcp" not found`. Users on DSH `0.2.x` should stay on `@tinyforge/dsh-mcp-settings@1.3.9`.
+
+The MCP client runtime is included under `vendor/`. The bundle adds the managed server manager and exports Host Typert metadata for connection checks, resource browsing, skill listings, negotiation facts, and per-server reconnects. Resource reads and skill pages are user initiated, limited to 512 KiB of serialized response data, and never persisted or passed into model context.
+
+**Known limitation on DSH 0.3.0-rc.2:** the Settings page now mounts without a composition warning, but its live connection-status readout is degraded. The vendored runtime still expects the legacy `mcpClientStatus` service, while DSH 0.3.0-rc.2 ships the newer `mcpManager` API instead. The page reports that live status is unavailable; this release fixes profile composition and page mounting only, not the new host's MCP data-plane integration.
 
 ## Auditing a server profile
 

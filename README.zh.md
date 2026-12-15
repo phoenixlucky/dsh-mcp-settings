@@ -11,7 +11,7 @@ kind: "package-bundle"
 [![npm](https://img.shields.io/npm/v/@tinyforge%2Fdsh-mcp-settings?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
 [![npm 下载量](https://img.shields.io/npm/dm/@tinyforge%2Fdsh-mcp-settings?style=flat-square&label=%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
 [![DSH Web Plugin](https://img.shields.io/badge/DSH-Web%20Plugin-4B5563?style=flat-square)](https://www.npmjs.com/package/@tinyforge/dsh-mcp-settings)
-[![DSH 支持至 0.3.0-rc.1](https://img.shields.io/badge/DSH%20%E6%94%AF%E6%8C%81%E8%87%B3-0.3.0--rc.1-4B5563?style=flat-square)](https://www.npmjs.com/package/@deepseek-ai/dsh)
+[![DSH 挂载实测 0.3.0-rc.2](https://img.shields.io/badge/DSH%20%E6%8C%82%E8%BD%BD%E5%AE%9E%E6%B5%8B-0.3.0--rc.2-4B5563?style=flat-square)](https://www.npmjs.com/package/@deepseek-ai/dsh)
 
 [English](README.md) | 中文
 
@@ -23,7 +23,13 @@ kind: "package-bundle"
 
 ## 快速开始
 
-在本仓库所在目录运行以下命令，将 bundle 安装到指定 profile；如果仓库目录名不同，请相应调整本地路径：
+将已发布的包安装到 DSH profile：
+
+```sh
+dsh plugin --profile web add @tinyforge/dsh-mcp-settings@2.0.0
+```
+
+也可以在包含本地检出目录的父目录中安装该检出，并按实际目录名调整路径：
 
 ```sh
 pnpm dsh plugin --profile <profile> add file:./dsh-mcp-settings
@@ -54,7 +60,11 @@ pnpm dsh plugin --profile <profile> add file:./dsh-mcp-settings
 
 ## 兼容性与实现
 
-此版本要求 DSH `0.2.2-alpha.2` 或后续 `0.2.x`，在已发布的 `0.3.x` 线上同样可用。MCP client 运行时包含在 `vendor/` 中。bundle 会停用内置 MCP 设置页、添加托管服务管理器，并导出连接检查、资源浏览、技能列表、协商信息与单服务重连所需的 Host Typert 描述。资源读取与技能分页由用户主动触发，序列化响应限制为 512 KiB，不会持久化，也不会进入模型上下文。实时连接状态、协商摘要以及两份列表背后的连接句柄由基础 MCP client 提供。
+此版本要求 DSH `>=0.3.0-rc.2 <0.4.0-0`。DSH `0.3.0-rc.2` 已不再提供旧的 `ui-settings-mcp` 条目，因此 2.0.0 移除了过时的停用覆盖，不再让 profile 合成时出现 `patch: entry "ui-settings-mcp" not found` 警告。仍在使用 DSH `0.2.x` 的用户请留在 `@tinyforge/dsh-mcp-settings@1.3.9`。
+
+MCP client 运行时包含在 `vendor/` 中。bundle 添加托管服务管理器，并导出连接检查、资源浏览、技能列表、协商信息与单服务重连所需的 Host Typert 描述。资源读取与技能分页由用户主动触发，序列化响应限制为 512 KiB，不会持久化，也不会进入模型上下文。
+
+**DSH 0.3.0-rc.2 上的已知限制：** 设置页现在可以无合成警告地挂载，但实时连接状态读数降级。随包 vendored 运行时仍期待旧的 `mcpClientStatus` 服务，而 DSH 0.3.0-rc.2 改为提供新的 `mcpManager` API。页面会提示实时状态不可用；本版只修复 profile 合成与页面挂载，不包含对新宿主 MCP 数据面的适配。
 
 ## 接入体检
 
