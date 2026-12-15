@@ -15,6 +15,10 @@ kind: "package-bundle"
 
 English | [中文](README.zh.md)
 
+## Listing statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 An optional DSH bundle for configuring Streamable HTTP and stdio MCP servers from DSH Settings.
 
 ![MCP server settings overview](assets/mcp-settings-overview.webp)
@@ -23,7 +27,13 @@ An optional DSH bundle for configuring Streamable HTTP and stdio MCP servers fro
 
 ## Quick start
 
-From the directory containing this checkout, adjust the local path if your checkout folder has a different name:
+Install the published package into a DSH profile:
+
+```sh
+dsh plugin --profile web add @tinyforge/dsh-mcp-settings@1.3.9
+```
+
+Or install a local checkout from the directory containing it, adjusting the path if your checkout folder has a different name:
 
 ```sh
 pnpm dsh plugin --profile <profile> add file:./dsh-mcp-settings
