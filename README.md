@@ -30,7 +30,7 @@ An optional DSH bundle for configuring Streamable HTTP and stdio MCP servers fro
 Install the published package into a DSH profile:
 
 ```sh
-dsh plugin --profile web add @tinyforge/dsh-mcp-settings@2.0.0
+dsh plugin --profile web add @tinyforge/dsh-mcp-settings@2.0.1
 ```
 
 Or install a local checkout from the directory containing it, adjusting the path if your checkout folder has a different name:
@@ -64,7 +64,7 @@ The default server list is empty. Installing the bundle does not preconfigure or
 
 ## Compatibility and implementation
 
-This release requires DSH `>=0.3.0-rc.2 <0.4.0-0`. DSH `0.3.0-rc.2` no longer ships the legacy `ui-settings-mcp` entry, so version 2.0.0 removes the obsolete disable override that made profile composition warn `patch: entry "ui-settings-mcp" not found`. Users on DSH `0.2.x` should stay on `@tinyforge/dsh-mcp-settings@1.3.9`.
+This release requires DSH `>=0.3.0-rc.2 <0.5.0-0`. Version 2.0.1 widens only the upper bound from `<0.4.0-0` to `<0.5.0-0` and adds cordis `~4.3.0` / cordis-plugin-loader `~1.3.0` to the peers: on 0.4.0-rc.1 the vendored MCP runtime is unchanged, the host packages this bundle imports (attachment, credentials, llm, mcp-resources, scope, system-prompt, timeout, tools, util-values, typert-protocol) keep their exports and declaration signatures, and the client modules named in `dsh.client.inject` still exist. That is a static check only; the package is not yet exercised on a running 0.4.0-rc.1 host, so the "DSH mount verified on" badge stays at `0.3.0-rc.2`. DSH `0.3.0-rc.2` no longer ships the legacy `ui-settings-mcp` entry, so version 2.0.0 removed the obsolete disable override that made profile composition warn `patch: entry "ui-settings-mcp" not found`. Users on DSH `0.2.x` should stay on `@tinyforge/dsh-mcp-settings@1.3.9`.
 
 The MCP client runtime is included under `vendor/`. The bundle adds the managed server manager and exports Host Typert metadata for connection checks, resource browsing, skill listings, negotiation facts, and per-server reconnects. Resource reads and skill pages are user initiated, limited to 512 KiB of serialized response data, and never persisted or passed into model context.
 

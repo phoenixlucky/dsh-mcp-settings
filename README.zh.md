@@ -26,7 +26,7 @@ kind: "package-bundle"
 将已发布的包安装到 DSH profile：
 
 ```sh
-dsh plugin --profile web add @tinyforge/dsh-mcp-settings@2.0.0
+dsh plugin --profile web add @tinyforge/dsh-mcp-settings@2.0.1
 ```
 
 也可以在包含本地检出目录的父目录中安装该检出，并按实际目录名调整路径：
@@ -60,7 +60,7 @@ pnpm dsh plugin --profile <profile> add file:./dsh-mcp-settings
 
 ## 兼容性与实现
 
-此版本要求 DSH `>=0.3.0-rc.2 <0.4.0-0`。DSH `0.3.0-rc.2` 已不再提供旧的 `ui-settings-mcp` 条目，因此 2.0.0 移除了过时的停用覆盖，不再让 profile 合成时出现 `patch: entry "ui-settings-mcp" not found` 警告。仍在使用 DSH `0.2.x` 的用户请留在 `@tinyforge/dsh-mcp-settings@1.3.9`。
+此版本要求 DSH `>=0.3.0-rc.2 <0.5.0-0`。2.0.1 只把上界从 `<0.4.0-0` 放宽到 `<0.5.0-0`，并在 peer 里补上 cordis `~4.3.0` 与 cordis-plugin-loader `~1.3.0`：在 0.4.0-rc.1 上，随包 vendored 的 MCP 运行时未改，本 bundle 导入的宿主包（attachment、credentials、llm、mcp-resources、scope、system-prompt、timeout、tools、util-values、typert-protocol）导出与声明签名不变，`dsh.client.inject` 点名的客户端模块也都存在。以上只是静态核对，本包尚未在运行中的 0.4.0-rc.1 宿主上实测，所以「DSH 挂载实测」徽章仍写 `0.3.0-rc.2`。DSH `0.3.0-rc.2` 已不再提供旧的 `ui-settings-mcp` 条目，因此 2.0.0 移除了过时的停用覆盖，不再让 profile 合成时出现 `patch: entry "ui-settings-mcp" not found` 警告。仍在使用 DSH `0.2.x` 的用户请留在 `@tinyforge/dsh-mcp-settings@1.3.9`。
 
 MCP client 运行时包含在 `vendor/` 中。bundle 添加托管服务管理器，并导出连接检查、资源浏览、技能列表、协商信息与单服务重连所需的 Host Typert 描述。资源读取与技能分页由用户主动触发，序列化响应限制为 512 KiB，不会持久化，也不会进入模型上下文。
 
